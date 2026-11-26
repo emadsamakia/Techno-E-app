@@ -1,8 +1,12 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.emadsamakia.twa",
-        "sha256_cert_fingerprints": ["80:E5:4E:05:80:B3:3A:6E:D4:B5:6F:A4:F2:35:24:A0:9D:3A:EB:05:D3:35:4B:1E:0A:46:EA:90:B8:1C:D5:09"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.emadsamakia.twa",
+      "sha256_cert_fingerprints": [
+        "80:E5:4E:05:80:B3:3A:6E:D4:B5:6F:A4:F2:35:24:A0:90:3A:EB:05:03:35:40:1E:0A:46:EA:90:B8:1C:05:09"
+      ]
+    }
+  }
+]
