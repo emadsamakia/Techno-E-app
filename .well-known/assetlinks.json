@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.emadsamakia.twa",
-        "sha256_cert_fingerprints": ["D5:AC:50:CF:C5:80:C5:0E:AD:BB:82:A4:7E:BC:35:F2:69:89:BD:7A:DA:CD:97:53:2A:3C:84:FB:60:51:F7:B6"]
+        "sha256_cert_fingerprints": ["08:3F:FF:8B:E0:3D:8C:D3:10:27:6B:58:79:1E:A3:7F:79:B5:23:B8:C5:4C:B6:52:2E:82:B4:3D:1A:F4:54:90"]
       }
     }]
