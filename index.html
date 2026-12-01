@@ -166,6 +166,11 @@
           <i id="headerThemeIcon" class="fa-solid fa-sun text-amber-400 text-sm"></i>
         </button>
 
+        <button onclick="openAppPs4View()" class="px-2.5 h-9 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center gap-1 text-xs font-black" title="قسم PlayStation 4">
+          <i class="fa-brands fa-playstation text-sm"></i>
+          <span class="font-tech text-[10px]">PS4</span>
+        </button>
+
         <a href="tel:0992668807" class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 flex items-center justify-center text-sm" title="اتصال مباشر بالورشة">
           <i class="fa-solid fa-phone"></i>
         </a>
@@ -219,8 +224,15 @@
               <span>حجز صيانة إنفرتر</span>
             </button>
           </div>
+          <button onclick="openAppPs4View()" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs flex items-center justify-center gap-2 shadow-md shadow-blue-600/25 border border-blue-400/30">
+            <i class="fa-brands fa-playstation text-base"></i>
+            <span>قسم PlayStation 4 (صيانة • ألعاب • تعديلات • يدّات)</span>
+          </button>
         </div>
       </div>
+
+      <!-- Regular Products Wrapper -->
+      <div id="appProductsSection" class="space-y-5">
 
       <!-- Categories Pills & Stock Filter -->
       <div class="space-y-2">
@@ -242,6 +254,42 @@
       <div id="homeNoProducts" class="hidden text-center py-12 app-card rounded-3xl border">
         <i class="fa-solid fa-box-open text-3xl app-text-muted mb-2"></i>
         <p class="text-xs font-bold app-text-main">لا توجد منتجات في هذا القسم حالياً</p>
+      </div>
+
+      </div>
+
+      <!-- ================= SECTION B: DEDICATED PS4 VIEW IN APP ================= -->
+      <div id="appPs4Section" class="hidden space-y-4">
+        <div class="rounded-3xl bg-gradient-to-r from-blue-950/90 via-slate-900 to-indigo-950/90 border border-blue-500/40 p-4 text-white space-y-3 shadow-xl">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-blue-600/25 border border-blue-400/40 text-blue-400 flex items-center justify-center text-2xl flex-shrink-0">
+                <i class="fa-brands fa-playstation"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-black">قسم PlayStation 4</h2>
+                <p class="text-[11px] text-blue-200">صيانة • ألعاب • تعديلات • يدّات • تنظيف • قطع تبديل</p>
+              </div>
+            </div>
+            <button onclick="closeAppPs4View()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">
+              المنتجات
+            </button>
+          </div>
+
+          <div id="appPs4SubTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-blue-300/60 text-xs"></i>
+            <input type="text" id="appPs4Search" oninput="renderAppPs4Section()" placeholder="ابحث عن لعبة، يدّة، صيانة أو تعديل PS4..." class="w-full bg-slate-950/80 border border-blue-500/30 rounded-xl py-1.5 pr-8 pl-3 text-xs text-white placeholder-slate-400">
+          </div>
+        </div>
+
+        <div id="appPs4Grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        <div id="appPs4Empty" class="hidden text-center py-12 app-card rounded-3xl border">
+          <i class="fa-brands fa-playstation text-4xl text-blue-400/50 mb-2"></i>
+          <p class="text-xs font-black app-text-main">لا توجد عناصر مضافة في هذا القسم حالياً</p>
+          <p class="text-[11px] app-text-muted mt-1">أضف الألعاب والخدمات والأسعار من لوحة الإدارة السرية.</p>
+        </div>
       </div>
 
     </section>
@@ -640,6 +688,40 @@
         <button onclick="saveAdminGeneralSettings()" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 font-black">حفظ ومزامنة الإعدادات</button>
       </div>
 
+      <!-- PS4 Section Manager (Admin) -->
+      <div class="app-card border border-blue-500/40 rounded-2xl p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="font-black text-blue-400 flex items-center gap-1.5">
+            <i class="fa-brands fa-playstation text-sm"></i>
+            <span>إدارة قسم PlayStation 4 (أقسام فرعية، ألعاب، أسعار، وصف وصور)</span>
+          </h3>
+          <button onclick="openAppPs4Modal()" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-[11px]">
+            + إضافة عنصر PS4
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <input type="text" id="newAppPs4SubInput" placeholder="قسم فرعي جديد لـ PS4..." class="flex-1 app-subcard border rounded-xl px-3 py-1.5 app-text-main">
+          <button onclick="addAppPs4SubCategory()" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black">إضافة قسم</button>
+        </div>
+        <div id="adminAppPs4SubList" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right text-xs">
+            <thead class="app-subcard app-text-muted font-bold">
+              <tr>
+                <th class="p-2">اللعبة / الخدمة</th>
+                <th class="p-2">القسم الفرعي</th>
+                <th class="p-2">السعر ($)</th>
+                <th class="p-2">السعر (ل.س)</th>
+                <th class="p-2 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminAppPs4Body" class="divide-y" style="border-color: var(--border-color);"></tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- Categories Manager -->
       <div class="app-card border rounded-2xl p-4 space-y-2.5 text-xs">
         <h3 class="font-black app-text-main">إدارة الأقسام</h3>
@@ -948,6 +1030,46 @@
     </div>
   </div>
 
+  <!-- ================= PS4 ADD / EDIT MODAL (APP ADMIN) ================= -->
+  <div id="appPs4Modal" onclick="closeModal('appPs4Modal')" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3">
+    <div onclick="event.stopPropagation()" class="app-card border border-blue-500/40 rounded-3xl w-full max-w-md p-4 space-y-3 text-xs">
+      <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--border-color);">
+        <h4 id="appPs4ModalTitle" class="text-sm font-black app-text-main">إضافة لعبة / خدمة PS4</h4>
+        <button onclick="closeModal('appPs4Modal')" class="w-7 h-7 rounded-lg app-subcard app-text-muted flex items-center justify-center text-xs"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="handleAppPs4Submit(event)" class="space-y-2.5">
+        <input type="hidden" id="editAppPs4Id" value="">
+        <input type="hidden" id="appPs4ImgBase64" value="">
+
+        <input type="text" id="appPs4Name" required placeholder="اسم اللعبة أو الخدمة أو القطعة *" class="w-full app-subcard border rounded-xl px-3 py-2 app-text-main">
+        <select id="appPs4SubSelect" class="w-full app-subcard border rounded-xl px-3 py-2 app-text-main"></select>
+
+        <div class="grid grid-cols-2 gap-2">
+          <input type="number" step="any" id="appPs4Usd" oninput="autoCalcAppPs4SYP()" placeholder="السعر ($ اختياري)" class="app-subcard border rounded-xl px-3 py-2 app-text-main">
+          <input type="number" step="any" id="appPs4Syp" oninput="document.getElementById('appPs4Usd').value=''" required placeholder="السعر (ل.س) *" class="app-subcard border rounded-xl px-3 py-2 app-text-main font-bold">
+        </div>
+
+        <div class="p-2.5 rounded-2xl app-subcard border flex items-center gap-3">
+          <div class="w-14 h-14 rounded-xl app-card border flex items-center justify-center overflow-hidden flex-shrink-0">
+            <img id="appPs4PrevImg" src="" class="w-full h-full object-cover hidden">
+            <i id="appPs4PrevIcon" class="fa-brands fa-playstation text-blue-400 text-xl"></i>
+          </div>
+          <label class="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-black text-[11px] cursor-pointer">
+            <span>اختيار صورة</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleAppPs4Img(event)">
+          </label>
+        </div>
+
+        <textarea id="appPs4Desc" rows="2" placeholder="الفكرة عن اللعبة أو تفاصيل الخدمة..." class="w-full app-subcard border rounded-xl px-3 py-2 app-text-main"></textarea>
+
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('appPs4Modal')" class="px-3.5 py-2 rounded-xl app-subcard font-bold">إلغاء</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 text-white font-black">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ================= JAVASCRIPT APPLICATION LOGIC ================= -->
   <script>
     if ('serviceWorker' in navigator) {
@@ -1029,6 +1151,11 @@
     let shamCashAccount = localStorage.getItem('tekno_app_shamcash') || "0992668807";
     let adminPin = localStorage.getItem('tekno_app_pin') || "7788";
     let usdRate = parseFloat(localStorage.getItem('tekno_app_usd_rate')) || 15000;
+
+    const DEFAULT_APP_PS4_SUBS = ["صيانة أجهزة PS4", "تثبيت ألعاب", "تعديلات", "يدّات أصلية وكوبي", "تنظيف", "قطع تبديل"];
+    let ps4SubCategories = JSON.parse(localStorage.getItem('tekno_app_ps4_subs')) || DEFAULT_APP_PS4_SUBS;
+    let ps4Items = JSON.parse(localStorage.getItem('tekno_app_ps4_items')) || [];
+    let activeAppPs4Sub = "all";
 
     let cart = JSON.parse(localStorage.getItem('tekno_app_cart')) || [];
     let wishlist = JSON.parse(localStorage.getItem('tekno_app_wishlist')) || [];
@@ -1197,6 +1324,8 @@
             expireOffersIfNeeded(true);
           }
           if (Array.isArray(data.deliveryZones)) deliveryZones = data.deliveryZones;
+          if (Array.isArray(data.ps4SubCategories) && data.ps4SubCategories.length > 0) ps4SubCategories = data.ps4SubCategories;
+          if (Array.isArray(data.ps4Items)) ps4Items = data.ps4Items;
           if (data.shopPhone) shopPhone = data.shopPhone;
           if (data.shamCashAccount) shamCashAccount = data.shamCashAccount;
           if (data.adminPin) adminPin = data.adminPin;
@@ -1214,7 +1343,7 @@
       if (!cleanUrl) return;
       try {
         const payload = {
-          categories, products, deliveryZones, shopPhone, shamCashAccount, adminPin, usdRate, updatedAt: Date.now()
+          categories, products, ps4SubCategories, ps4Items, deliveryZones, shopPhone, shamCashAccount, adminPin, usdRate, updatedAt: Date.now()
         };
         await fetch(`${cleanUrl}/techno_store_data.json`, {
           method: 'PUT',
@@ -1232,6 +1361,8 @@
         localStorage.setItem('tekno_app_cats', JSON.stringify(categories));
         localStorage.setItem('tekno_app_prods', JSON.stringify(products));
         localStorage.setItem('tekno_app_zones', JSON.stringify(deliveryZones));
+        localStorage.setItem('tekno_app_ps4_subs', JSON.stringify(ps4SubCategories));
+        localStorage.setItem('tekno_app_ps4_items', JSON.stringify(ps4Items));
         localStorage.setItem('tekno_app_phone', shopPhone);
         localStorage.setItem('tekno_app_shamcash', shamCashAccount);
         localStorage.setItem('tekno_app_pin', adminPin);
@@ -1756,6 +1887,170 @@
     }
 
     /* ==================== ADMIN FUNCTIONS ==================== */
+    function openAppPs4View() {
+      switchTab('home');
+      document.getElementById('appProductsSection')?.classList.add('hidden');
+      document.getElementById('appPs4Section')?.classList.remove('hidden');
+      renderAppPs4SubTabs();
+      renderAppPs4Section();
+    }
+
+    function closeAppPs4View() {
+      document.getElementById('appPs4Section')?.classList.add('hidden');
+      document.getElementById('appProductsSection')?.classList.remove('hidden');
+    }
+
+    function renderAppPs4SubTabs() {
+      const box = document.getElementById('appPs4SubTabs');
+      if (!box) return;
+      box.innerHTML = `<button onclick="activeAppPs4Sub='all'; renderAppPs4SubTabs(); renderAppPs4Section();" class="px-3 py-1.5 rounded-xl text-[11px] font-black whitespace-nowrap ${activeAppPs4Sub === 'all' ? 'bg-blue-600 text-white' : 'bg-slate-900 text-blue-200 border border-blue-500/30'}">الكل (${ps4Items.length})</button>` +
+        ps4SubCategories.map(s => `<button onclick="activeAppPs4Sub='${s}'; renderAppPs4SubTabs(); renderAppPs4Section();" class="px-3 py-1.5 rounded-xl text-[11px] font-bold whitespace-nowrap ${activeAppPs4Sub === s ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-300 border border-blue-500/20'}">${s}</button>`).join('');
+    }
+
+    function renderAppPs4Section() {
+      const grid = document.getElementById('appPs4Grid');
+      const empty = document.getElementById('appPs4Empty');
+      if (!grid || !empty) return;
+      const q = (document.getElementById('appPs4Search')?.value || '').trim().toLowerCase();
+      const list = ps4Items.filter(item => {
+        const subOk = activeAppPs4Sub === 'all' || item.subCategory === activeAppPs4Sub;
+        const txtOk = !q || item.name.toLowerCase().includes(q) || (item.description && item.description.toLowerCase().includes(q));
+        return subOk && txtOk;
+      });
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(item => `
+        <div class="app-card border border-blue-500/30 rounded-3xl p-3.5 flex flex-col justify-between space-y-2.5">
+          <div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-lg bg-blue-600/15 text-blue-400">${item.subCategory}</span>
+            ${item.image ? `<img src="${item.image}" class="w-full h-36 object-contain rounded-2xl bg-slate-950 my-2">` : `<div class="w-full h-36 rounded-2xl bg-slate-950 my-2 flex items-center justify-center"><i class="fa-brands fa-playstation text-4xl text-blue-400"></i></div>`}
+            <h3 class="text-sm font-black app-text-main">${item.name}</h3>
+            <p class="text-[11px] app-text-muted mt-1">${item.description || ''}</p>
+          </div>
+          <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--border-color);">
+            <span class="text-sm font-black app-price">${formatSYP(item.priceSYP)}</span>
+            <button onclick="addAppPs4ToCart('${item.id}')" class="px-3 py-1.5 rounded-xl bg-neonGreen text-slate-950 font-black text-xs">+ للسلة</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addAppPs4ToCart(id) {
+      const item = ps4Items.find(x => x.id === id);
+      if (!item) return;
+      const ex = cart.find(c => c.id === item.id);
+      if (ex) ex.qty += 1;
+      else cart.push({ id: item.id, name: `[PS4] ${item.name}`, brand: item.subCategory, priceSYP: item.priceSYP, qty: 1 });
+      playSoundEffect('cart');
+      saveLocalOnly();
+      updateCartBadge();
+      showToast(`تمت إضافة "${item.name}" للسلة`);
+    }
+
+    function addAppPs4SubCategory() {
+      const inp = document.getElementById('newAppPs4SubInput');
+      const v = inp.value.trim();
+      if (v && !ps4SubCategories.includes(v)) {
+        ps4SubCategories.push(v);
+        inp.value = "";
+        saveAndSync();
+        renderAdminView();
+        renderAppPs4SubTabs();
+        showToast("تمت إضافة قسم PS4");
+      }
+    }
+
+    function autoCalcAppPs4SYP() {
+      const usd = parseFloat(document.getElementById('appPs4Usd').value);
+      const rate = parseFloat(document.getElementById('adminUsdRateInput')?.value) || usdRate;
+      if (!isNaN(usd) && usd >= 0 && rate > 0) {
+        document.getElementById('appPs4Syp').value = Math.round(usd * rate);
+      }
+    }
+
+    function openAppPs4Modal() {
+      document.getElementById('appPs4ModalTitle').textContent = "إضافة لعبة / خدمة PS4";
+      document.getElementById('editAppPs4Id').value = "";
+      document.getElementById('appPs4Name').value = "";
+      document.getElementById('appPs4SubSelect').innerHTML = ps4SubCategories.map(s => `<option value="${s}">${s}</option>`).join('');
+      document.getElementById('appPs4Usd').value = "";
+      document.getElementById('appPs4Syp').value = "";
+      document.getElementById('appPs4Desc').value = "";
+      document.getElementById('appPs4ImgBase64').value = "";
+      document.getElementById('appPs4PrevImg').classList.add('hidden');
+      document.getElementById('appPs4PrevIcon').classList.remove('hidden');
+      document.getElementById('appPs4Modal').classList.remove('hidden');
+      pushNavState('modal_appPs4Modal');
+    }
+
+    function handleAppPs4Img(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const prev = document.getElementById('appPs4PrevImg');
+        prev.src = ev.target.result;
+        prev.classList.remove('hidden');
+        document.getElementById('appPs4PrevIcon').classList.add('hidden');
+        document.getElementById('appPs4ImgBase64').value = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAppPs4Submit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editAppPs4Id').value;
+      const name = document.getElementById('appPs4Name').value.trim();
+      const subCategory = document.getElementById('appPs4SubSelect').value;
+      const rawUsd = parseFloat(document.getElementById('appPs4Usd').value);
+      const priceUSD = isNaN(rawUsd) ? null : rawUsd;
+      const priceSYP = parseFloat(document.getElementById('appPs4Syp').value);
+      const description = document.getElementById('appPs4Desc').value.trim();
+      const image = document.getElementById('appPs4ImgBase64').value;
+      if (!name || isNaN(priceSYP)) return;
+      if (id) {
+        const idx = ps4Items.findIndex(x => x.id === id);
+        if (idx !== -1) ps4Items[idx] = { ...ps4Items[idx], name, subCategory, priceUSD, priceSYP, description, image };
+      } else {
+        ps4Items.unshift({ id: "aps4_" + Date.now(), name, subCategory, priceUSD, priceSYP, description, image });
+      }
+      saveAndSync();
+      closeModal('appPs4Modal', true);
+      renderAdminView();
+      renderAppPs4Section();
+      showToast("تم حفظ عنصر PS4");
+    }
+
+    function deleteAppPs4Item(id) {
+      ps4Items = ps4Items.filter(x => x.id !== id);
+      saveAndSync();
+      renderAdminView();
+      renderAppPs4Section();
+    }
+
+    function renderAdminPs4SubList() {
+      const box = document.getElementById('adminAppPs4SubList');
+      const body = document.getElementById('adminAppPs4Body');
+      if (box) {
+        box.innerHTML = ps4SubCategories.map(s => `<span class="px-2.5 py-1 rounded-xl app-subcard border text-blue-400 font-bold">${s}</span>`).join('');
+      }
+      if (body) {
+        body.innerHTML = ps4Items.map(item => `
+          <tr>
+            <td class="p-2 font-bold app-text-main">${item.name}</td>
+            <td class="p-2 text-blue-400">${item.subCategory}</td>
+            <td class="p-2 text-amber-500">${item.priceUSD || '-'}</td>
+            <td class="p-2 text-emerald-500 font-bold">${formatSYP(item.priceSYP)}</td>
+            <td class="p-2 text-center"><button onclick="deleteAppPs4Item('${item.id}')" class="text-red-500"><i class="fa-solid fa-trash"></i></button></td>
+          </tr>
+        `).join('');
+      }
+    }
+
     function renderAdminView() {
       document.getElementById('adminUsdRateInput').value = usdRate;
       document.getElementById('adminFbUrlInput').value = firebaseDbUrl;
@@ -1779,6 +2074,7 @@
         </div>
       `).join('');
 
+      renderAdminPs4SubList();
       document.getElementById('adminProductsBody').innerHTML = products.map(p => `
         <tr>
           <td class="p-2.5 font-bold app-text-main max-w-[140px] truncate">${p.name}</td>
@@ -1825,8 +2121,14 @@
           count++;
         }
       });
+      ps4Items.forEach(item => {
+        if (item.priceUSD !== null && item.priceUSD !== undefined && !isNaN(parseFloat(item.priceUSD))) {
+          item.priceSYP = Math.round(parseFloat(item.priceUSD) * usdRate);
+        }
+      });
       saveAndSync();
       renderAdminView();
+      renderAppPs4Section();
       showToast(`تم تحديث الصرف وتعديل ${count} قطعة تلقائياً`);
     }
 
