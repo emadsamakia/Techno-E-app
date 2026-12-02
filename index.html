@@ -2346,12 +2346,12 @@
         const img = new Image();
         img.onload = function() {
           const canvas = document.createElement('canvas');
-          let w = img.width, h = img.height, maxD = 600;
+          let w = img.width, h = img.height, maxD = 480;
           if (w > h && w > maxD) { h *= maxD / w; w = maxD; }
           else if (h > maxD) { w *= maxD / h; h = maxD; }
           canvas.width = w; canvas.height = h;
           canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          setImagePreview(canvas.toDataURL('image/jpeg', 0.78));
+          setImagePreview(canvas.toDataURL('image/jpeg', 0.68));
         };
         img.src = e.target.result;
       };
