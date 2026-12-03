@@ -637,7 +637,7 @@
     <section id="tab-admin" class="app-tab hidden space-y-5">
       <div class="rounded-3xl bg-gradient-to-r from-slate-900 to-[#162032] border border-emerald-500/40 p-4 text-white flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] font-black text-neonGreen bg-neonGreen/15 px-2.5 py-0.5 rounded-full">وضع الإدارة السري</span>
+          <span class="text-[10px] font-black text-neonGreen bg-neonGreen/15 px-2.5 py-0.5 rounded-full">وضع الإدارة • EmadSam</span>
           <h2 class="text-lg font-black mt-1">لوحة تحكم Techno E Servis</h2>
         </div>
         <div class="flex gap-2">
@@ -681,8 +681,8 @@
             <input type="text" id="adminPhoneInput" dir="ltr" class="w-full app-subcard border rounded-xl px-3 py-1.5 font-bold app-text-main">
           </div>
           <div>
-            <label class="block text-[10px] app-text-muted mb-1">رمز PIN السري الجديد</label>
-            <input type="password" id="adminNewPinInput" placeholder="اتركه فارغاً للإبقاء على الحالي" class="w-full app-subcard border rounded-xl px-3 py-1.5 app-text-main">
+            <label class="block text-[10px] app-text-muted mb-1">كلمة مرور الإدارة الجديدة</label>
+            <input type="password" id="adminNewPinInput" placeholder="اتركه فارغاً للإبقاء على الحالية" class="w-full app-subcard border rounded-xl px-3 py-1.5 app-text-main">
           </div>
         </div>
         <button onclick="saveAdminGeneralSettings()" class="w-full py-2 rounded-xl bg-emerald-500 text-slate-950 font-black">حفظ ومزامنة الإعدادات</button>
@@ -848,18 +848,21 @@
     </div>
   </div>
 
-  <!-- ================= PIN MODAL (SECRET ADMIN) ================= -->
+  <!-- ================= ADMIN LOGIN MODAL (USERNAME & PASSWORD) ================= -->
   <div id="pinModal" onclick="closeModal('pinModal')" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex items-center justify-center p-3">
     <div onclick="event.stopPropagation()" class="app-card border rounded-3xl w-full max-w-xs p-6 text-center space-y-4 shadow-2xl">
       <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl mx-auto">
         <i class="fa-solid fa-shield-halved"></i>
       </div>
       <div>
-        <h4 class="text-sm font-black app-text-main">دخول الإدارة السري</h4>
-        <p class="text-[11px] app-text-muted mt-1">أدخل الرمز السري الخاص بالمالك</p>
+        <h4 class="text-sm font-black app-text-main">دخول الإدارة</h4>
+        <p class="text-[11px] app-text-muted mt-1">أدخل اسم المستخدم وكلمة المرور الخاصة بالإدارة</p>
       </div>
-      <input type="password" id="pinInput" placeholder="••••" maxlength="8" class="w-full text-center tracking-widest text-lg font-mono app-subcard border rounded-xl py-2 text-emerald-500" onkeydown="if(event.key==='Enter') confirmPin()">
-      <div id="pinError" class="text-red-500 text-[11px] font-bold hidden">الرمز غير صحيح</div>
+      <div class="space-y-2.5 text-right">
+        <input type="text" id="adminUsernameInput" name="app_admin_user" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" placeholder="Username" class="w-full text-left font-mono text-xs app-subcard border rounded-xl px-3 py-2.5 app-text-main" onkeydown="if(event.key==='Enter') document.getElementById('pinInput').focus()">
+        <input type="password" id="pinInput" name="app_admin_pass" autocomplete="new-password" dir="ltr" placeholder="••••••••" class="w-full text-left font-mono text-sm app-subcard border rounded-xl px-3 py-2.5 text-emerald-500" onkeydown="if(event.key==='Enter') confirmPin()">
+      </div>
+      <div id="pinError" class="text-red-500 text-[11px] font-bold hidden">اسم المستخدم أو كلمة المرور غير صحيحة</div>
       <div class="grid grid-cols-2 gap-2">
         <button onclick="closeModal('pinModal')" class="py-2 rounded-xl app-subcard app-text-muted text-xs font-bold">إلغاء</button>
         <button onclick="confirmPin()" class="py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-black">دخول</button>
@@ -1077,6 +1080,8 @@
     }
 
     const HARDCODED_FIREBASE_URL = "https://techno-e-default-rtdb.firebaseio.com";
+    const ADMIN_USERNAME = "EmadSam";
+    const DEFAULT_ADMIN_PASSWORD = "808080";
 
     const DEFAULT_CATEGORIES = ["إنفرترات", "بطاريات", "لمبات إنارة", "وصلات وكابلات", "قواطع وحماية", "صيانة وتجهيز"];
 
@@ -1149,7 +1154,7 @@
     let deliveryZones = JSON.parse(localStorage.getItem('tekno_app_zones')) || DEFAULT_DELIVERY_ZONES;
     let shopPhone = localStorage.getItem('tekno_app_phone') || "963992668807";
     let shamCashAccount = localStorage.getItem('tekno_app_shamcash') || "0992668807";
-    let adminPin = localStorage.getItem('tekno_app_pin') || "7788";
+    let adminPassword = localStorage.getItem('tekno_app_admin_pass') || DEFAULT_ADMIN_PASSWORD;
     let usdRate = parseFloat(localStorage.getItem('tekno_app_usd_rate')) || 15000;
 
     const DEFAULT_APP_PS4_SUBS = ["صيانة أجهزة PS4", "تثبيت ألعاب", "تعديلات", "يدّات أصلية وكوبي", "تنظيف", "قطع تبديل"];
@@ -1167,7 +1172,7 @@
     let activeTab = "home";
     let activeHomeCat = "all";
     let onlyInStock = false;
-    let isAdminLoggedIn = false;
+    let isAdminLoggedIn = sessionStorage.getItem('tekno_app_admin_session') === '1';
     let shamReceiptAttached = false;
 
     /* ==================== WEB AUDIO SOUND EFFECTS ==================== */
@@ -1180,12 +1185,11 @@
 
         const now = audioCtx.currentTime;
         if (type === 'cart') {
-          // Crisp pleasant pop/chime when adding to cart
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(587.33, now); // D5
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09); // A5
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
           gain.gain.setValueAtTime(0.18, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
           osc.connect(gain);
@@ -1193,8 +1197,7 @@
           osc.start(now);
           osc.stop(now + 0.13);
         } else if (type === 'buy') {
-          // Celebratory 3-note arpeggio on checkout
-          const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+          const notes = [523.25, 659.25, 783.99, 1046.50];
           notes.forEach((freq, i) => {
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
@@ -1265,10 +1268,11 @@
           switchTab('admin');
         } else {
           document.getElementById('pinError').classList.add('hidden');
+          document.getElementById('adminUsernameInput').value = "";
           document.getElementById('pinInput').value = "";
           document.getElementById('pinModal').classList.remove('hidden');
           pushNavState('modal_pinModal');
-          setTimeout(() => document.getElementById('pinInput').focus(), 100);
+          setTimeout(() => document.getElementById('adminUsernameInput').focus(), 100);
         }
         return;
       }
@@ -1279,12 +1283,16 @@
     }
 
     function confirmPin() {
-      const val = document.getElementById('pinInput').value.trim();
-      if (val === adminPin) {
+      const userVal = document.getElementById('adminUsernameInput').value.trim();
+      const passVal = document.getElementById('pinInput').value.trim();
+      if (userVal.toLowerCase() === ADMIN_USERNAME.toLowerCase() && passVal === adminPassword) {
         isAdminLoggedIn = true;
+        sessionStorage.setItem('tekno_app_admin_session', '1');
         closeModal('pinModal', true);
-        switchTab('admin');
-        showToast("أهلاً بك في لوحة الإدارة السرية");
+        pullAdminPrivateData().finally(() => {
+          switchTab('admin');
+          showToast("أهلاً بك في لوحة الإدارة");
+        });
       } else {
         document.getElementById('pinError').classList.remove('hidden');
       }
@@ -1292,11 +1300,12 @@
 
     function logoutAdmin() {
       isAdminLoggedIn = false;
+      sessionStorage.removeItem('tekno_app_admin_session');
       switchTab('home');
       showToast("تم قفل لوحة الإدارة");
     }
 
-    /* ==================== FORMAT & CLOUD SYNC ==================== */
+    /* ==================== FORMAT & CLOUD SYNC (SHARED WITH WEBSITE) ==================== */
     function formatSYP(amount) {
       const num = Number(amount);
       if (isNaN(num)) return "0 ل.س";
@@ -1310,26 +1319,59 @@
       return clean;
     }
 
+    async function pullAdminPrivateData() {
+      const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
+      if (!cleanUrl) return;
+      try {
+        const res = await fetch(`${cleanUrl}/admin_private.json`);
+        if (!res.ok) return;
+        const priv = await res.json();
+        if (priv) {
+          if (priv.usdRate) {
+            usdRate = parseFloat(priv.usdRate) || usdRate;
+            localStorage.setItem('tekno_app_usd_rate', String(usdRate));
+          }
+          if (priv.usdMapProducts && typeof priv.usdMapProducts === "object") {
+            products.forEach(p => {
+              if (Object.prototype.hasOwnProperty.call(priv.usdMapProducts, p.id)) {
+                p.priceUSD = priv.usdMapProducts[p.id];
+              }
+            });
+          }
+          if (priv.usdMapPs4 && typeof priv.usdMapPs4 === "object") {
+            ps4Items.forEach(item => {
+              if (Object.prototype.hasOwnProperty.call(priv.usdMapPs4, item.id)) {
+                item.priceUSD = priv.usdMapPs4[item.id];
+              }
+            });
+          }
+          saveLocalOnly();
+        }
+      } catch (e) {}
+    }
+
     async function pullFromCloud() {
       const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
       if (!cleanUrl) return;
       try {
-        const res = await fetch(`${cleanUrl}/techno_store_data.json`);
+        const res = await fetch(`${cleanUrl}/public_store.json`);
         if (!res.ok) throw new Error("Network error");
         const data = await res.json();
         if (data) {
           if (Array.isArray(data.categories) && data.categories.length > 0) categories = data.categories;
           if (Array.isArray(data.products)) {
             products = data.products;
-            expireOffersIfNeeded(true);
+            expireOffersIfNeeded(false);
           }
           if (Array.isArray(data.deliveryZones)) deliveryZones = data.deliveryZones;
           if (Array.isArray(data.ps4SubCategories) && data.ps4SubCategories.length > 0) ps4SubCategories = data.ps4SubCategories;
           if (Array.isArray(data.ps4Items)) ps4Items = data.ps4Items;
           if (data.shopPhone) shopPhone = data.shopPhone;
           if (data.shamCashAccount) shamCashAccount = data.shamCashAccount;
-          if (data.adminPin) adminPin = data.adminPin;
-          if (data.usdRate) usdRate = parseFloat(data.usdRate) || usdRate;
+
+          if (isAdminLoggedIn) {
+            await pullAdminPrivateData();
+          }
 
           saveLocalOnly();
           refreshAllViews();
@@ -1340,16 +1382,52 @@
 
     async function pushToCloud() {
       const cleanUrl = normalizeFirebaseUrl(firebaseDbUrl);
-      if (!cleanUrl) return;
+      if (!cleanUrl || !isAdminLoggedIn) return;
       try {
-        const payload = {
-          categories, products, ps4SubCategories, ps4Items, deliveryZones, shopPhone, shamCashAccount, adminPin, usdRate, updatedAt: Date.now()
+        const publicProducts = products.map(({ priceUSD, ...publicFields }) => publicFields);
+        const publicPs4Items = ps4Items.map(({ priceUSD, ...publicFields }) => publicFields);
+
+        const publicPayload = {
+          categories,
+          products: publicProducts,
+          ps4SubCategories,
+          ps4Items: publicPs4Items,
+          deliveryZones,
+          shopPhone,
+          shamCashAccount,
+          updatedAt: Date.now()
         };
-        await fetch(`${cleanUrl}/techno_store_data.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+
+        const usdMapProducts = {};
+        products.forEach(p => {
+          if (p.priceUSD !== null && p.priceUSD !== undefined) usdMapProducts[p.id] = p.priceUSD;
         });
+        const usdMapPs4 = {};
+        ps4Items.forEach(item => {
+          if (item.priceUSD !== null && item.priceUSD !== undefined) usdMapPs4[item.id] = item.priceUSD;
+        });
+
+        const adminPayload = {
+          usdRate,
+          usdMapProducts,
+          usdMapPs4,
+          updatedAt: Date.now()
+        };
+
+        const [pubRes, admRes] = await Promise.all([
+          fetch(`${cleanUrl}/public_store.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(publicPayload)
+          }),
+          fetch(`${cleanUrl}/admin_private.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(adminPayload)
+          })
+        ]);
+
+        if (!pubRes.ok || !admRes.ok) throw new Error("Save failed");
       } catch (e) {
         showToast("تعذر رفع المزامنة للسحابة", "error");
       }
@@ -1365,7 +1443,7 @@
         localStorage.setItem('tekno_app_ps4_items', JSON.stringify(ps4Items));
         localStorage.setItem('tekno_app_phone', shopPhone);
         localStorage.setItem('tekno_app_shamcash', shamCashAccount);
-        localStorage.setItem('tekno_app_pin', adminPin);
+        localStorage.setItem('tekno_app_admin_pass', adminPassword);
         localStorage.setItem('tekno_app_usd_rate', String(usdRate));
         localStorage.setItem('tekno_app_cart', JSON.stringify(cart));
         localStorage.setItem('tekno_app_wishlist', JSON.stringify(wishlist));
@@ -1381,6 +1459,15 @@
 
     /* ==================== NAVIGATION & TABS (5 TABS + ADMIN) ==================== */
     function switchTab(tabName, fromPop = false) {
+      if (tabName === 'admin' && !isAdminLoggedIn) {
+        document.getElementById('pinError').classList.add('hidden');
+        document.getElementById('adminUsernameInput').value = "";
+        document.getElementById('pinInput').value = "";
+        document.getElementById('pinModal').classList.remove('hidden');
+        pushNavState('modal_pinModal');
+        return;
+      }
+
       activeTab = tabName;
       document.querySelectorAll('.app-tab').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById('tab-' + tabName);
@@ -1565,7 +1652,7 @@
       });
       if (changed) {
         saveLocalOnly();
-        if (syncToCloud && firebaseDbUrl) {
+        if (syncToCloud && firebaseDbUrl && isAdminLoggedIn) {
           pushToCloud();
         }
       }
@@ -1685,19 +1772,16 @@
       contentBox.classList.remove('hidden');
       clearBtn.classList.remove('hidden');
 
-      // Populate saved profile info automatically
       if (userProfile.name && !document.getElementById('checkoutName').value) document.getElementById('checkoutName').value = userProfile.name;
       if (userProfile.phone && !document.getElementById('checkoutPhone').value) document.getElementById('checkoutPhone').value = userProfile.phone;
       if (userProfile.address && !document.getElementById('checkoutAddress').value) document.getElementById('checkoutAddress').value = userProfile.address;
 
-      // Populate Delivery Zones
       const delSel = document.getElementById('cartDeliverySelect');
       const prevDel = delSel.value;
       delSel.innerHTML = `<option value="0">استلام مباشر من مركز المزة (مجاناً)</option>` +
         deliveryZones.map(z => `<option value="${z.fee}">${z.name} (+ ${formatSYP(z.fee)})</option>`).join('');
       if (["0", ...deliveryZones.map(z => String(z.fee))].includes(prevDel)) delSel.value = prevDel;
 
-      // Render Cart Items
       document.getElementById('cartItemsList').innerHTML = cart.map(i => `
         <div class="app-card border rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
           <div class="flex-1 min-w-0">
@@ -1764,12 +1848,10 @@
       const sub = cart.reduce((s, i) => s + (i.priceSYP * i.qty), 0);
       const grand = sub + delFee;
 
-      // Save to user profile automatically
       userProfile.name = name;
       userProfile.phone = phone;
       if (address) userProfile.address = address;
 
-      // Save to order history
       orderHistory.unshift({
         id: "ORD-" + String(Date.now()).slice(-5),
         date: new Date().toLocaleDateString('ar-SY'),
@@ -1847,7 +1929,6 @@
       if (userProfile.email && userProfile.email.includes('@')) badge.classList.remove('hidden');
       else badge.classList.add('hidden');
 
-      // Wishlist
       const favProds = products.filter(p => wishlist.includes(p.id));
       document.getElementById('wishlistCount').textContent = favProds.length;
       const wContainer = document.getElementById('profileWishlistContainer');
@@ -1868,7 +1949,6 @@
         `).join('');
       }
 
-      // Order History
       document.getElementById('orderHistoryCount').textContent = orderHistory.length;
       const oContainer = document.getElementById('profileOrdersContainer');
       if (orderHistory.length === 0) {
@@ -2184,7 +2264,7 @@
       if (url) firebaseDbUrl = normalizeFirebaseUrl(url);
       if (sc) shamCashAccount = sc;
       if (ph.length > 5) shopPhone = ph;
-      if (np.length >= 4) adminPin = np;
+      if (np.length >= 4) adminPassword = np;
 
       document.getElementById('adminNewPinInput').value = "";
       saveAndSync();
@@ -2423,7 +2503,7 @@
     }
 
     function openImageLightbox(prodId) {
-      const p = products.find(x => x.id === prodId);
+      const p = products.find(x => x.id === prodId) || ps4Items.find(x => x.id === prodId);
       if (!p || !p.image) return;
       document.getElementById('lightboxImg').src = p.image;
       document.getElementById('lightboxTitle').textContent = p.name;
@@ -2449,7 +2529,7 @@
     }
 
     window.addEventListener('popstate', () => {
-      const openModals = ['imageLightboxModal', 'productModal', 'settingsModal', 'calcModal', 'maintModal', 'pinModal'];
+      const openModals = ['imageLightboxModal', 'appPs4Modal', 'productModal', 'settingsModal', 'calcModal', 'maintModal', 'pinModal'];
       for (const mId of openModals) {
         const el = document.getElementById(mId);
         if (el && !el.classList.contains('hidden')) {
@@ -2487,6 +2567,8 @@
       renderHomeCategories();
       renderHomeProducts();
       renderOffersTab();
+      renderAppPs4SubTabs();
+      renderAppPs4Section();
       updateCartBadge();
       if (activeTab === 'search') renderSearchTab();
       if (activeTab === 'cart') renderCartTab();
